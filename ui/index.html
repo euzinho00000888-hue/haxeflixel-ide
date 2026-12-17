@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1017">
+<title>HaxeFlixel IDE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="editor" data-panel="play">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-files" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+    <symbol id="i-build" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L3 18l3 3 6.3-6.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-folder-plus" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM12 11v5M9.5 13.5h5"/></symbol>
+    <symbol id="i-file-plus" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M12 12v5M9.5 14.5h5"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ HOME (projetos) ============ -->
+<section id="home" class="screen">
+  <header class="home-head">
+    <div class="brand"><span class="logo">HF</span><div><h1>HaxeFlixel IDE</h1><p>Crie jogos 2D no celular</p></div></div>
+    <button class="icon-btn" id="home-settings" aria-label="Configurações"><svg><use href="#i-gear"/></svg></button>
+  </header>
+  <div class="home-body">
+    <div class="home-actions">
+      <h2>Seus projetos</h2>
+      <button class="btn primary" id="new-project"><svg><use href="#i-plus"/></svg>Novo projeto</button>
+    </div>
+    <div id="project-grid" class="grid"></div>
+    <p class="muted small" id="ws-path"></p>
+  </div>
+</section>
+
+<!-- ============ WORKSPACE ============ -->
+<section id="ide" class="screen hidden">
+  <header class="topbar">
+    <button class="icon-btn" id="btn-home" aria-label="Projetos"><svg><use href="#i-back"/></svg></button>
+    <div class="title"><strong id="proj-name">projeto</strong><span id="file-name" class="muted"></span></div>
+    <button class="chip" id="agent-chip" title="Conexão com o Termux"><i class="dot"></i><span>Termux</span></button>
+    <button class="btn primary run" id="btn-run"><svg><use href="#i-play"/></svg><span>Jogar</span></button>
+  </header>
+
+  <main class="workspace">
+    <aside id="sidebar" class="pane sidebar">
+      <div class="pane-head">
+        <span>Arquivos</span>
+        <div class="row">
+          <button class="icon-btn sm" id="t-newfile" aria-label="Novo arquivo"><svg><use href="#i-file-plus"/></svg></button>
+          <button class="icon-btn sm" id="t-newdir" aria-label="Nova pasta"><svg><use href="#i-folder-plus"/></svg></button>
+          <button class="icon-btn sm" id="t-upload" aria-label="Adicionar asset"><svg><use href="#i-upload"/></svg></button>
+          <button class="icon-btn sm" id="t-refresh" aria-label="Atualizar"><svg><use href="#i-refresh"/></svg></button>
+        </div>
+      </div>
+      <div id="tree" class="tree"></div>
+      <input type="file" id="upload-input" multiple hidden>
+    </aside>
+
+    <section id="editor-pane" class="pane editor-pane">
+      <div id="editor-empty" class="empty"><svg><use href="#i-code"/></svg><p>Escolha um arquivo na barra lateral</p></div>
+      <div id="editor-wrap" class="editor-wrap hidden">
+        <div class="editor-bar"><span id="save-state" class="muted small"></span></div>
+        <div class="editor">
+          <div id="gutter" class="gutter" aria-hidden="true"></div>
+          <div class="code">
+            <pre id="hl" aria-hidden="true"></pre>
+            <textarea id="ta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea>
+          </div>
+        </div>
+        <div class="symbols" id="symbols"></div>
+      </div>
+      <div id="asset-view" class="asset-view hidden"></div>
+    </section>
+
+    <section id="panel" class="pane panel">
+      <nav class="ptabs" id="ptabs">
+        <button data-panel="play"><svg><use href="#i-play"/></svg>Jogar</button>
+        <button data-panel="ai"><svg><use href="#i-spark"/></svg>IA</button>
+        <button data-panel="build"><svg><use href="#i-build"/></svg>Build</button>
+      </nav>
+
+      <!-- Jogar -->
+      <div class="tab" data-tab="play">
+        <div class="play-bar">
+          <button class="btn sm" id="play-reload"><svg><use href="#i-refresh"/></svg>Recarregar</button>
+          <button class="btn sm" id="play-full"><svg><use href="#i-expand"/></svg>Tela cheia</button>
+          <span class="muted small" id="play-state"></span>
+        </div>
+        <div class="stage" id="stage">
+          <iframe id="game" title="Jogo" allow="autoplay; fullscreen; gamepad"></iframe>
+          <div class="overlay" id="play-overlay"></div>
+        </div>
+      </div>
+
+      <!-- IA -->
+      <div class="tab" data-tab="ai">
+        <div class="ai-bar">
+          <span class="muted small" id="ai-model"></span>
+          <button class="btn sm ghost" id="ai-clear">Limpar</button>
+        </div>
+        <div id="chat" class="chat"></div>
+        <div class="quick" id="quick"></div>
+        <form id="ai-form" class="composer">
+          <textarea id="ai-input" rows="1" placeholder="Peça algo: “adicione pulo e gravidade”, “corrija os erros”…"></textarea>
+          <button class="btn primary icon" id="ai-send" type="submit" aria-label="Enviar"><svg><use href="#i-send"/></svg></button>
+        </form>
+      </div>
+
+      <!-- Build -->
+      <div class="tab" data-tab="build">
+        <div class="scroll">
+          <div class="card">
+            <div class="card-head"><h3>Ambiente (Termux)</h3><span id="env-badge" class="badge"></span></div>
+            <p class="muted small">O Haxe roda dentro do Termux (Debian via proot). Siga os passos uma única vez.</p>
+            <ol class="steps small">
+              <li>Instale o <b>Termux</b> (F-Droid ou GitHub) e dê <b>acesso a todos os arquivos</b> ao HaxeFlixel IDE em Ajustes do Android.</li>
+              <li>No Termux, cole o comando abaixo e deixe aberto (ele conecta o IDE ao Termux):</li>
+            </ol>
+            <div class="cmd"><code id="agent-cmd">…</code><button class="btn sm" id="copy-cmd">Copiar</button></div>
+            <ol class="steps small" start="3">
+              <li>Com o Termux conectado, toque em <b>Instalar ambiente Haxe</b> (baixa Haxe, Neko, Lime, OpenFL e Flixel; leva alguns minutos).</li>
+              <li>Para GitHub: no Termux rode <code>gh auth login</code> uma vez.</li>
+            </ol>
+            <button class="btn primary" id="btn-setup">Instalar ambiente Haxe</button>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>HTML5 (no app)</h3></div>
+            <button class="btn" id="btn-build"><svg><use href="#i-build"/></svg>Compilar HTML5</button>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>Windows / Android (GitHub Actions)</h3></div>
+            <p class="muted small">Envie o projeto para um repositório e use o <b>seu</b> <code>build.yml</code>.</p>
+            <label class="field"><span>build.yml</span>
+              <textarea id="yml" class="mono" rows="9" spellcheck="false" placeholder="Cole aqui o seu build.yml…"></textarea>
+            </label>
+            <div class="row wrap">
+              <button class="btn sm" id="yml-save">Salvar build.yml</button>
+              <button class="btn sm ghost" id="yml-example">Inserir exemplo</button>
+            </div>
+            <div class="grid2">
+              <label class="field"><span>Nome do repositório</span><input id="repo-name" autocapitalize="off" autocomplete="off"></label>
+              <label class="field"><span>Visibilidade</span>
+                <select id="repo-vis"><option value="private">Privado</option><option value="public">Público</option></select></label>
+            </div>
+            <label class="field"><span>Mensagem do commit</span><input id="commit-msg" placeholder="Atualização pelo HaxeFlixel IDE"></label>
+            <div class="row wrap">
+              <button class="btn primary" id="btn-push">Enviar para o GitHub</button>
+              <button class="btn" id="btn-runs">Ver builds</button>
+              <button class="btn" id="btn-download">Baixar último build</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3 id="log-title">Log</h3><span id="job-badge" class="badge"></span></div>
+            <pre id="log" class="log">Nenhuma tarefa executada ainda.</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom" id="bottom">
+    <button data-view="files"><svg><use href="#i-files"/></svg><span>Arquivos</span></button>
+    <button data-view="editor"><svg><use href="#i-code"/></svg><span>Código</span></button>
+    <button data-view="panel" data-panel="play"><svg><use href="#i-play"/></svg><span>Jogar</span></button>
+    <button data-view="panel" data-panel="ai"><svg><use href="#i-spark"/></svg><span>IA</span></button>
+    <button data-view="panel" data-panel="build"><svg><use href="#i-build"/></svg><span>Build</span></button>
+  </nav>
+</section>
+
+<!-- ============ Diálogos ============ -->
+<div id="modal" class="modal hidden"><div class="sheet" id="sheet"></div></div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js" type="module"></script>
+</body>
+</html>

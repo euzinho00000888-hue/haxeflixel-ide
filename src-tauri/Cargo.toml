@@ -1,0 +1,17 @@
+[package]
+name = "hxide-app"
+version = "0.1.0"
+edition = "2021"
+description = "HaxeFlixel IDE (Tauri 2) - casca fina em volta do hxide-core"
+
+[lib]
+name = "hxide_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde_json = "1"
+hxide-core = { path = "../core" }

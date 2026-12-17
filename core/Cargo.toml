@@ -1,0 +1,22 @@
+[package]
+name = "hxide-core"
+version = "0.1.0"
+edition = "2021"
+description = "Núcleo do HaxeFlixel IDE: projetos, arquivos, preview, Termux, git e IA"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tiny_http = "0.12"
+ureq = { version = "2", features = ["json"] }
+flate2 = "1"
+tar = "0.4"
+base64 = "0.22"
+
+[[bin]]
+name = "hxide-dev"
+path = "src/bin/dev.rs"
+
+[build-dependencies]
+flate2 = "1"
+tar = "0.4"
